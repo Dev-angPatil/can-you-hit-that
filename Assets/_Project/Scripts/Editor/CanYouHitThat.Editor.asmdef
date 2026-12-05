@@ -1,0 +1,7 @@
+{
+  "name": "CanYouHitThat.Editor",
+  "rootNamespace": "CanYouHitThat.EditorTools",
+  "references": ["CanYouHitThat.Runtime"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false
+}

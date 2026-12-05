@@ -1,0 +1,17 @@
+# Normalize line endings (Linux + Windows dev)
+* text=auto
+*.cs text eol=lf
+*.asmdef text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+# Unity YAML
+*.unity text eol=lf merge=unityyamlmerge
+*.prefab text eol=lf merge=unityyamlmerge
+*.asset text eol=lf merge=unityyamlmerge
+*.meta text eol=lf
+# Binary (add Git LFS later if large media is added)
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.fbx binary
+*.wav binary

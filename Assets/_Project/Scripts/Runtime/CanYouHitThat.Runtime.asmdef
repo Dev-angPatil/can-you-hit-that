@@ -1,0 +1,6 @@
+{
+  "name": "CanYouHitThat.Runtime",
+  "rootNamespace": "CanYouHitThat",
+  "references": ["Unity.InputSystem"],
+  "autoReferenced": true
+}
