@@ -1,4 +1,5 @@
 using CanYouHitThat.Data;
+using CanYouHitThat.Environment;
 using UnityEngine;
 
 namespace CanYouHitThat.Game
@@ -26,16 +27,16 @@ namespace CanYouHitThat.Game
             foreach (var l in FindObjectsByType<AudioListener>(FindObjectsSortMode.None)) l.enabled = false;
             foreach (var l in FindObjectsByType<Light>(FindObjectsSortMode.None)) l.enabled = false;
 
-            ArenaBuilder.Build(transform);
-
             var camGo = new GameObject("PlayerCamera") { tag = "MainCamera" };
             camGo.transform.SetParent(transform, false);
             var cam = camGo.AddComponent<Camera>();
             cam.nearClipPlane = 0.02f;
             cam.farClipPlane = 500f;
-            cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = ArenaBuilder.Sky;
             camGo.AddComponent<AudioListener>();
+
+            var env = new GameObject("Environment").AddComponent<EnvironmentHost>();
+            env.transform.SetParent(transform, false);
+            env.Init(cam);
 
             var settings = AimSettings.Load();
             var look = camGo.AddComponent<PlayerLook>();
@@ -44,7 +45,7 @@ namespace CanYouHitThat.Game
             var target = FlickTarget.Create(transform);
 
             var runner = gameObject.AddComponent<ChallengeRunner>();
-            runner.Init(look, target, settings, ChallengeLibrary.Load());
+            runner.Init(look, target, env, settings, ChallengeLibrary.Load());
 
             gameObject.AddComponent<Hud>().Init(runner);
         }

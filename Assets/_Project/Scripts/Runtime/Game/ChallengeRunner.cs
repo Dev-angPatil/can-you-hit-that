@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using CanYouHitThat.Core;
 using CanYouHitThat.Data;
+using CanYouHitThat.Environment;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -83,6 +84,7 @@ namespace CanYouHitThat.Game
 
         public PlayerLook Look { get; private set; }
         public FlickTarget Target { get; private set; }
+        public EnvironmentHost Env { get; private set; }
         public AimSettings Settings { get; private set; }
         public IReadOnlyList<ChallengeRecord> Records => _records;
         public Phase Phase { get; private set; }
@@ -118,8 +120,10 @@ namespace CanYouHitThat.Game
 
         readonly List<GameObject> _markers = new List<GameObject>();
 
-        public void Init(PlayerLook look, FlickTarget target, AimSettings settings, List<ChallengeDefinition> challenges)
+        public void Init(PlayerLook look, FlickTarget target, EnvironmentHost env, AimSettings settings,
+            List<ChallengeDefinition> challenges)
         {
+            Env = env;
             Look = look;
             Target = target;
             Settings = settings;
@@ -171,6 +175,7 @@ namespace CanYouHitThat.Game
         {
             var d = Current;
             ClearMarkers();
+            Env.Show(d.environmentId);
             Look.InputEnabled = false;
             Look.transform.position = d.cameraPosition;
             Look.SetView(d.startYaw, d.startPitch);
@@ -282,6 +287,7 @@ namespace CanYouHitThat.Game
             if (Phase == Phase.Practice) { StartSession(); return; }
 
             ClearMarkers();
+            Env.Show(FlickSets.Range);
             Target.gameObject.SetActive(false);
             Look.transform.position = new Vector3(0f, 1.6f, 0f);
             Look.SetView(0, 0);
@@ -433,6 +439,7 @@ namespace CanYouHitThat.Game
             if (Phase == Phase.Calibration) { StartSession(); return; }
 
             ClearMarkers();
+            Env.Show(FlickSets.Range);
             Target.gameObject.SetActive(false);
             Look.transform.position = new Vector3(0f, 1.6f, 0f);
             Look.SetView(0, 0);

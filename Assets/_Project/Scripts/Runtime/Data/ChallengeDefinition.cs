@@ -16,6 +16,10 @@ namespace CanYouHitThat.Data
         [TextArea] public string reference = "";
         [Range(1, 5)] public int difficulty = 3;
 
+        [Header("Location")]
+        [Tooltip("Id of the FlickSet (recreated map slice) to load, e.g. \"range\" or \"demo-courtyard\".")]
+        public string environmentId = "range";
+
         [Header("Weapon")]
         public WeaponKind weapon = WeaponKind.Rifle;
         [Tooltip("Start the attempt already scoped / ADS.")]

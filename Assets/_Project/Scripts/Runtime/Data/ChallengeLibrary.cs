@@ -29,8 +29,9 @@ namespace CanYouHitThat.Data
         {
             return new List<ChallengeDefinition>
             {
-                Make(1, "Wide Swing", WeaponKind.Sniper, true, yaw: 32f, pitch: -1f, dist: 30f,
-                     pro: 0.30f, max: 1.2f, difficulty: 4, note: "Scoped flick just outside the scope's view."),
+                Make(1, "Door Swing (demo set)", WeaponKind.Rifle, false, yaw: 36.71f, pitch: 0f, dist: 18.4f,
+                     pro: 0.32f, max: 1.3f, difficulty: 3, note: "Demo location: enemy swings out of the right doorway.",
+                     env: "demo-courtyard"),
                 Make(2, "Pistol Snap", WeaponKind.Pistol, false, yaw: -40f, pitch: 3f, dist: 15f,
                      pro: 0.32f, max: 1.2f, difficulty: 3, note: "Mid-range one-tap to the left."),
                 Make(3, "Over-the-Shoulder", WeaponKind.Rifle, false, yaw: 65f, pitch: -2f, dist: 18f,
@@ -46,7 +47,7 @@ namespace CanYouHitThat.Data
 
         static ChallengeDefinition Make(int order, string title, WeaponKind weapon, bool scoped,
             float yaw, float pitch, float dist, float pro, float max, int difficulty, string note,
-            float strafe = 0f, float strafeDist = 0f)
+            float strafe = 0f, float strafeDist = 0f, string env = "range")
         {
             var c = ScriptableObject.CreateInstance<ChallengeDefinition>();
             c.name = $"Challenge{order:00}_{title.Replace(" ", "")}";
@@ -63,6 +64,7 @@ namespace CanYouHitThat.Data
             c.maxTime = max;
             c.strafeSpeed = strafe;
             c.strafeDistance = strafeDist;
+            c.environmentId = env;
             return c;
         }
     }
